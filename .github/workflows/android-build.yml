@@ -36,8 +36,8 @@ jobs:
           unzip -q /tmp/gradle.zip -d /tmp
           echo "/tmp/gradle-8.7/bin" >> "$GITHUB_PATH"
 
-      - name: Build Practical 1 and Practical 2 APKs
-        run: gradle --no-daemon :app:assembleDebug :practical2:assembleDebug
+      - name: Build Practical 1, Practical 2 and Practical 3 APKs
+        run: gradle --no-daemon :app:assembleDebug :practical2:assembleDebug :practical3:assembleDebug
 
       - name: Upload Practical 1 APK
         uses: actions/upload-artifact@v4
@@ -51,4 +51,11 @@ jobs:
         with:
           name: practical-2-bmi-calculator-apk
           path: practical2/build/outputs/apk/debug/practical2-debug.apk
+          if-no-files-found: error
+
+      - name: Upload Practical 3 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: practical-3-tap-counter-apk
+          path: practical3/build/outputs/apk/debug/practical3-debug.apk
           if-no-files-found: error
