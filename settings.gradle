@@ -16,3 +16,6 @@ rootProject.name = "DCA3231AndroidPracticals"
 include(":app")
 include(":practical2")
 include(":practical3")
+
+include(":practical4")
+include(":practical5")
