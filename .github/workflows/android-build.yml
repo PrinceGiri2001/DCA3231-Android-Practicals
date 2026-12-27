@@ -1,4 +1,4 @@
-name: Build Android APKs
+name: Build Android Practicals
 
 on:
   push:
@@ -36,22 +36,19 @@ jobs:
           unzip -q /tmp/gradle.zip -d /tmp
           echo "/tmp/gradle-8.7/bin" >> "$GITHUB_PATH"
 
-      - name: Build Practical 1 - Temperature Converter
-        run: gradle --no-daemon :app:assembleDebug
-
-      - name: Build Practical 2 - BMI Calculator
-        run: gradle --no-daemon :practical2:assembleDebug
+      - name: Build Practical 1 and Practical 2 APKs
+        run: gradle --no-daemon :app:assembleDebug :practical2:assembleDebug
 
       - name: Upload Practical 1 APK
         uses: actions/upload-artifact@v4
         with:
-          name: practical1-temperature-converter-apk
+          name: practical-1-temperature-converter-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
       - name: Upload Practical 2 APK
         uses: actions/upload-artifact@v4
         with:
-          name: practical2-bmi-calculator-apk
+          name: practical-2-bmi-calculator-apk
           path: practical2/build/outputs/apk/debug/practical2-debug.apk
           if-no-files-found: error
