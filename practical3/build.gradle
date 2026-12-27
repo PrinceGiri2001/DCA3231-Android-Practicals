@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.prince.tapcounter'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.prince.tapcounter'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}
